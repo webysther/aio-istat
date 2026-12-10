@@ -1,10 +1,11 @@
 """The reports of SITUAS and their pure parsing, without I/O.
 
-SITUAS, the ISTAT system of the administrative units, publishes each list as
-a report: JSON ``{"resultset": [...]}``, one object per row, for a day. Five
-of its 69 reports make the territory (:class:`SituasReport`). The parsers
-take the decoded JSON, so the same rows can come from SITUAS, a file or a
-test.
+SITUAS (Sistema Informativo Territoriale delle Unità Amministrative e
+Statistiche), the ISTAT system of the administrative units, publishes each
+list as a report: JSON ``{"resultset": [...]}``, one object per row, for a
+day. Five of its 69 reports make the territory (:class:`SituasReport`). The
+parsers take the decoded JSON, so the same rows can come from SITUAS, a file
+or a test.
 """
 
 from __future__ import annotations

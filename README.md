@@ -15,8 +15,10 @@ on a map, with or without its minor islands.
   day (122 kB) and the boundaries of the regions and provinces of its year
   (190 kB): by default nothing leaves the machine.
 - **Online on request.** `IstatClient(online=True)` reads the territory of any
-  day from [SITUAS](https://situas.istat.it/), the ISTAT system of the
-  administrative units, and the boundaries of any year since 2022 from ISTAT.
+  day from [SITUAS](https://situas.istat.it/) (Sistema Informativo
+  Territoriale delle Unità Amministrative e Statistiche), the ISTAT system of
+  the administrative units, and the boundaries of any year since 2022 from
+  ISTAT.
 
 It is built on `asyncio` and `aiohttp` and is fully typed.
 

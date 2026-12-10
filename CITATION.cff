@@ -18,7 +18,7 @@ keywords:
   - Italy
 references:
   - type: data
-    title: "SITUAS"
+    title: "SITUAS: Sistema Informativo Territoriale delle Unità Amministrative e Statistiche"
     authors:
       - name: "ISTAT - Istituto Nazionale di Statistica"
     url: "https://situas.istat.it/"

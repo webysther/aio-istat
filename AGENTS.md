@@ -10,8 +10,9 @@ Italy published by ISTAT: regions, provinces (the supra-municipal territorial
 units, UTS), municipalities and the former names of the municipalities, and
 the outlines of the regions and provinces. It is offline first: each release
 bundles the territory of its day and the boundaries of its year, and the
-client reaches SITUAS, the ISTAT system of the administrative units, or the
-boundaries of ISTAT, only when created with `online=True`. It is fully typed
+client reaches SITUAS (Sistema Informativo Territoriale delle Unità
+Amministrative e Statistiche), the ISTAT system of the administrative units,
+or the boundaries of ISTAT, only when created with `online=True`. It is fully typed
 and published to PyPI.
 
 Names: the GitHub repository is `aio-istat`, the only place with a hyphen; the

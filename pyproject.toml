@@ -47,8 +47,13 @@ Homepage = "https://github.com/webysther/aio-istat"
 Changelog = "https://github.com/webysther/aio-istat/blob/main/CHANGELOG.md"
 Issues = "https://github.com/webysther/aio-istat/issues"
 
+[project.optional-dependencies]
+# Strict DTOs of the SITUAS reports (aioistat.schema)
+schema = ["msgspec>=0.19"]
+
 [dependency-groups]
 dev = [
+  "msgspec>=0.19",
   "mypy>=1.15",
   "pytest>=8.3",
   "pytest-asyncio>=1.0",

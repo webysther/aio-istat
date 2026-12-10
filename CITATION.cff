@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: If you use aioistat, please cite it as below.
+title: "aioistat: async Python client for the Italian territory of ISTAT"
+type: software
+authors:
+  - family-names: Sperandio
+    given-names: Webysther
+repository-code: "https://github.com/webysther/aio-istat"
+url: "https://github.com/webysther/aio-istat"
+license: MIT
+keywords:
+  - ISTAT
+  - SITUAS
+  - municipalities
+  - comuni
+  - administrative boundaries
+  - open data
+  - Italy
+references:
+  - type: data
+    title: "SITUAS"
+    authors:
+      - name: "ISTAT - Istituto Nazionale di Statistica"
+    url: "https://situas.istat.it/"
+    license: CC-BY-4.0
+  - type: data
+    title: "Confini delle unità amministrative a fini statistici"
+    authors:
+      - name: "ISTAT - Istituto Nazionale di Statistica"
+    url: "https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/"
+    license: CC-BY-4.0

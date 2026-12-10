@@ -39,5 +39,8 @@ change the API.
   An `Outline` is a GeoJSON MultiPolygon (`to_geojson()`), in longitude and
   latitude, simplified within 100 m. `aioistat.shapefile` and
   `aioistat.projection` read the shapefiles of ISTAT in pure Python.
+- `aioistat.schema`, with `pip install "aioistat[schema]"`: strict, typed
+  DTOs of the five reports of SITUAS (`decode_report()`), which raise
+  `IstatParseError` saying where SITUAS changed its format.
 
 [0.1.0]: https://github.com/webysther/aio-istat/releases/tag/v0.1.0

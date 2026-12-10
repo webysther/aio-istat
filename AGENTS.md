@@ -55,6 +55,8 @@ src/aioistat/
                  of SITUAS; the ZIP of a year of ISTAT); get_report(), the
                  rows of a report, online only
   situas.py      SituasReport, report_url() and the pure parsers of the reports
+  schema.py      optional strict DTOs of the reports (msgspec, the "schema"
+                 extra): decode_report() rejects any change of format
   table.py       the bundled territory: dump_table(), load_table(),
                  bundled_territory() (read once, functools.cache)
   boundaries.py  Boundaries, Outline, Extent; parse_boundaries() of a ZIP of
@@ -71,15 +73,18 @@ src/aioistat/
 scripts/
   build_data.py  writes the bundled files: "territory" from SITUAS (the day
                  of the release), "boundaries" from ISTAT (the latest year)
+  watch.py       reads SITUAS and ISTAT for what aioistat does not expect or
+                 has not bundled, and opens an issue for each (watch.yml)
 tests/           pytest; tests/server.py is a local HTTPS server standing in
                  for SITUAS and www.istat.it; tests/shapefiles.py writes
                  shapefiles and ZIPs of boundaries
 publish.sh       releases, run by the maintainer
+CITATION.cff     how to cite aioistat ("Cite this repository" on GitHub)
 ```
 
 The public API is what `aioistat/__init__.py` exports in `__all__`, plus the
-documented modules `situas`, `table`, `names`, `boundaries`, `shapefile`,
-`projection` and `geometry`.
+documented modules `situas`, `schema`, `table`, `names`, `boundaries`,
+`shapefile`, `projection` and `geometry`.
 
 ## Checks
 
@@ -100,7 +105,7 @@ binary, the bundled files collapsed in diffs) and `.python-version` (3.14,
 the newest version CI tests).
 
 CI runs the same on Python 3.13 and 3.14 (`tests.yml`). Warnings are errors in
-pytest.
+pytest. Once a day, `watch.yml` runs `scripts/watch.py` on the live data.
 
 ## Tests
 
@@ -124,6 +129,14 @@ pytest.
   until an outline is asked for.
 - The reference points of `tests/test_projection.py` come from PROJ
   (pyproj 3.8): aioistat is within 1 mm of them.
+- The live data is watched instead (`scripts/watch.py`, once a day): an issue
+  labeled `watch` is either a change of format to handle here, with a fixture
+  of the new format, or a territory or boundaries that a release bundles.
+  Its title names the bundled day or year, so a change opens one issue until
+  a release bundles it.
+- `aioistat.schema` is the strict side: its DTOs say which columns SITUAS
+  always writes and of which type (measured on the five whole reports of
+  10 December 2026). Change them only with a report that shows the change.
 
 ## The bundled files
 
@@ -269,8 +282,9 @@ Facts that are easy to get wrong (measured on 10 December 2026):
 - Report 73 of SITUAS (altitude, coastal and urbanisation classes of each
   municipality) and the statistical data of SDMX.
 - How often to refresh the territory: it changes a few times a year, mostly
-  with mergers on 1 January. Rebuilt at each release for now; a patch release
-  when SITUAS changes (a scheduled check) is open.
+  with mergers on 1 January. Each release bundles the territory of its day,
+  and the watch opens an issue when SITUAS no longer matches it: whether
+  each such issue gets a patch release is the maintainer's call.
 - The online `IstatClient.boundaries()` asks for this year, which fails
   (HTTP 404) until ISTAT publishes it, while `scripts/build_data.py` falls
   back to last year. Whether the client falls back too is open.

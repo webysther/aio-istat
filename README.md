@@ -310,6 +310,47 @@ Pass the `aiohttp.ClientSession` of the application as the first argument:
 the client never closes a session it is given. `get_report()` returns the raw
 rows of a report of SITUAS, and `aioistat.situas` parses them without I/O.
 
+### Raw SITUAS reports
+
+With `aioistat[schema]`, the reports of SITUAS are available as typed DTOs,
+with clean names for their columns (`name` for `"DEN_REG"`). The DTOs are
+strict, which is their purpose: when SITUAS changes its format they raise
+`IstatParseError` saying where, e.g.
+``Object missing required field `COMUNE` - at `$.resultset[1]` ``. New
+columns are ignored. The rest of aioistat does not use them, and reads the
+reports leniently.
+
+```python
+import asyncio
+import datetime as dt
+
+import aiohttp
+
+from aioistat import SituasReport
+from aioistat.schema import decode_report
+from aioistat.situas import report_url
+
+
+async def main() -> None:
+    url = report_url(SituasReport.REGIONS, on=dt.date(2026, 12, 10))
+    async with aiohttp.ClientSession() as session, session.get(url) as response:
+        report = decode_report(SituasReport.REGIONS, await response.read())
+    for row in report.rows[:4]:
+        print(row.code, row.name, "|", row.statute_name, "|", row.nuts2)
+
+
+asyncio.run(main())
+```
+
+```text
+01 Piemonte | Regione a Statuto ordinario | ITC1
+02 Valle d'Aosta/Vallée d'Aoste | Regione a Statuto speciale | ITC2
+03 Lombardia | Regione a Statuto ordinario | ITC4
+04 Trentino-Alto Adige/Südtirol | Regione a Statuto speciale | None
+```
+
+(Run on 10 December 2026.)
+
 ### Errors
 
 Every error is an `IstatError`:
@@ -381,6 +422,20 @@ The tests never reach SITUAS: a local HTTPS server answers for it.
 `tests/fixtures/real` holds unmodified reports of SITUAS to guard the data
 format.
 
+The live data is watched instead: once a day, the
+[watch workflow](https://github.com/webysther/aio-istat/blob/main/.github/workflows/watch.yml)
+reads the territory of the day from SITUAS and looks for the boundaries of the
+years after the bundled ones, and opens an issue, labeled `watch`, for what
+aioistat does not expect or has not bundled: a report it cannot download or
+read, a change of format (the strict DTOs of `aioistat.schema`), a territory
+that is not the bundled one, with what changed, or new boundaries. To run it
+by hand:
+
+```bash
+pip install --editable ".[schema]"
+python scripts/watch.py   # prints the problems; --issues opens them with gh
+```
+
 To release, set `__version__` in `src/aioistat/__init__.py`, describe the
 changes in a `## [X.Y.Z] - Unreleased` section of
 [CHANGELOG.md](https://github.com/webysther/aio-istat/blob/main/CHANGELOG.md),
@@ -389,6 +444,18 @@ builds the territory of the day and the latest boundaries again
 (`python scripts/build_data.py territory` and `boundaries`), commits them
 with the dated changelog, and creates the GitHub release; the release
 workflow publishes to PyPI.
+
+## Credits
+
+aioistat is written by Webysther Sperandio, for
+[aiodpc](https://github.com/webysther/aiodpc). The data is ISTAT's (see
+[Data source and attribution](#data-source-and-attribution)).
+
+## Citation
+
+To cite aioistat, use
+[`CITATION.cff`](https://github.com/webysther/aio-istat/blob/main/CITATION.cff)
+("Cite this repository" on GitHub).
 
 ## License
 

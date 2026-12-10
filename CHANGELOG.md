@@ -5,7 +5,7 @@ All notable changes to aioistat. The format follows
 [Semantic Versioning](https://semver.org/): before 1.0, a minor version may
 change the API.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-10
 
 ### Added
 

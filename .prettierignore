@@ -1,0 +1,8 @@
+# Prettier formats the YAML: the workflows. The rest keeps the format of what
+# writes it:
+
+# Markdown is wrapped by hand, and the README is also the page of PyPI
+*.md
+
+# JSON: the fixtures, with the unmodified SITUAS reports in tests/fixtures/real
+*.json

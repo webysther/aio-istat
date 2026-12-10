@@ -1,0 +1,78 @@
+name: Release
+
+# Publish to PyPI with trusted publishing when a GitHub release is published.
+# One-time setup on PyPI: add a trusted publisher for this repository, workflow
+# "release.yml" and environment "pypi".
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  build:
+    name: Build the distributions
+    needs: tests
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check that the release tag matches the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/aioistat/__init__.py)
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "::error::Release tag $TAG does not match version $version"
+            exit 1
+          fi
+
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Check that the wheel bundles the territory and the boundaries
+        # Written by scripts/build_data.py before the release (publish.sh)
+        working-directory: dist
+        run: |
+          python -m pip install ./*.whl
+          python -c "from aioistat import Territory; t = Territory.bundled(); print(f'Territory of {t.valid_on}: {len(t.municipalities())} municipalities')"
+          python -c "from aioistat import Boundaries; b = Boundaries.bundled(); print(f'Boundaries of {b.valid_on}: {len(b.provinces)} provinces')"
+
+      - name: Store the distributions
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-26.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/aioistat/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download the distributions
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1

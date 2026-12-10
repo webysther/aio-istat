@@ -1,0 +1,119 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aioistat"
+dynamic = ["version"]
+description = "Async client for the Italian territory of ISTAT: municipalities, provinces, regions and their boundaries, offline first"
+readme = "README.md"
+# The code is MIT; the bundled table of the territory is ISTAT data, CC BY 4.0
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-DATA"]
+authors = [{ name = "Webysther Sperandio" }]
+requires-python = ">=3.13"
+keywords = [
+  "asyncio",
+  "comuni",
+  "istat",
+  "italy",
+  "municipalities",
+  "province",
+  "regioni",
+  "situas",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = [
+  "aiohttp>=3.10",
+  # zoneinfo needs a time zone database; Windows has none built in.
+  "tzdata; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/webysther/aio-istat"
+Changelog = "https://github.com/webysther/aio-istat/blob/main/CHANGELOG.md"
+Issues = "https://github.com/webysther/aio-istat/issues"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.15",
+  "pytest>=8.3",
+  "pytest-asyncio>=1.0",
+  "pytest-cov>=6.0",
+  "ruff==0.14.4",
+  # Certificates of the local HTTPS server standing in for SITUAS in the tests
+  "trustme>=1.2",
+]
+
+[tool.hatch.version]
+path = "src/aioistat/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aioistat"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "scripts", "README.md", "LICENSE", "LICENSE-DATA"]
+
+[tool.ruff]
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812", # conflicts with the formatter
+  "D203",   # incompatible with D211
+  "D213",   # incompatible with D212
+  "PLR0913", # keyword-only options on public methods
+]
+
+[tool.ruff.lint.flake8-type-checking]
+# Keep the imports of dataclass annotations at runtime (typing.get_type_hints).
+runtime-evaluated-decorators = ["dataclasses.dataclass"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = [
+  "INP001", # scripts, not a package
+  "T201",   # they print their progress and what they find
+]
+"tests/**" = [
+  "PLR2004", # magic values in assertions
+  "S101",    # assert
+  "SLF001",  # private access to test internals
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src", "tests", "scripts"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["aioistat"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 100
+exclude_also = ["if TYPE_CHECKING:", "\\.\\.\\."]

@@ -1,0 +1,112 @@
+{
+ "resultset": [
+  {
+   "SIGLA_UTS": "TO",
+   "COD_UTS": "001",
+   "PRO_COM_T": "001130",
+   "COMUNE": "Leyni",
+   "COD_DEN_STORICO": "001531",
+   "SIGLA_UTS_CORRENTE": "TO",
+   "COD_UTS_CORRENTE": "201",
+   "PRO_COM_T_CORRENTE": "001130",
+   "COMUNE_CORRENTE": "Leini"
+  },
+  {
+   "SIGLA_UTS": "TO",
+   "COD_UTS": "001",
+   "PRO_COM_T": "001297",
+   "COMUNE": "Vico",
+   "COD_DEN_STORICO": "001585",
+   "SIGLA_UTS_CORRENTE": "TO",
+   "COD_UTS_CORRENTE": "201",
+   "PRO_COM_T_CORRENTE": "001297",
+   "COMUNE_CORRENTE": "Vico Canavese"
+  },
+  {
+   "SIGLA_UTS": "TO",
+   "COD_UTS": "001",
+   "PRO_COM_T": "001801",
+   "COMUNE": "Abbadia",
+   "COD_DEN_STORICO": "001590",
+   "SIGLA_UTS_CORRENTE": "TO",
+   "COD_UTS_CORRENTE": "001",
+   "PRO_COM_T_CORRENTE": "001801",
+   "COMUNE_CORRENTE": "Abbadia Alpina"
+  },
+  {
+   "SIGLA_UTS": "AT",
+   "COD_UTS": "005",
+   "PRO_COM_T": "005014",
+   "COMUNE": "Calliano",
+   "SIGLA_UTS_CORRENTE": "AT",
+   "COD_UTS_CORRENTE": "005",
+   "PRO_COM_T_CORRENTE": "005014",
+   "COMUNE_CORRENTE": "Calliano Monferrato"
+  },
+  {
+   "SIGLA_UTS": "AL",
+   "COD_UTS": "006",
+   "PRO_COM_T": "006840",
+   "COMUNE": "Calliano",
+   "SIGLA_UTS_CORRENTE": "AT",
+   "COD_UTS_CORRENTE": "005",
+   "PRO_COM_T_CORRENTE": "005014",
+   "COMUNE_CORRENTE": "Calliano Monferrato"
+  },
+  {
+   "SIGLA_UTS": "BZ",
+   "COD_UTS": "021",
+   "PRO_COM_T": "021076",
+   "COMUNE": "Salorno/Salurn",
+   "COD_DEN_STORICO": "021585",
+   "SIGLA_UTS_CORRENTE": "BZ",
+   "COD_UTS_CORRENTE": "021",
+   "PRO_COM_T_CORRENTE": "021076",
+   "COMUNE_CORRENTE": "Salorno sulla strada del vino/Salurn an der Weinstraße"
+  },
+  {
+   "SIGLA_UTS": "RM",
+   "COD_UTS": "058",
+   "PRO_COM_T": "058839",
+   "COMUNE": "Castro",
+   "COD_DEN_STORICO": "060512",
+   "SIGLA_UTS_CORRENTE": "FR",
+   "COD_UTS_CORRENTE": "060",
+   "PRO_COM_T_CORRENTE": "060023",
+   "COMUNE_CORRENTE": "Castro dei Volsci"
+  },
+  {
+   "SIGLA_UTS": "CH",
+   "COD_UTS": "069",
+   "PRO_COM_T": "069091",
+   "COMUNE": "Torino",
+   "COD_DEN_STORICO": "069521",
+   "SIGLA_UTS_CORRENTE": "CH",
+   "COD_UTS_CORRENTE": "069",
+   "PRO_COM_T_CORRENTE": "069091",
+   "COMUNE_CORRENTE": "Torino di Sangro"
+  },
+  {
+   "SIGLA_UTS": "RC",
+   "COD_UTS": "080",
+   "PRO_COM_T": "080053",
+   "COMUNE": "Montebello",
+   "COD_DEN_STORICO": "080514",
+   "SIGLA_UTS_CORRENTE": "RC",
+   "COD_UTS_CORRENTE": "280",
+   "PRO_COM_T_CORRENTE": "080053",
+   "COMUNE_CORRENTE": "Montebello Jonico"
+  },
+  {
+   "SIGLA_UTS": "SS",
+   "COD_UTS": "090",
+   "PRO_COM_T": "090002",
+   "COMUNE": "Alà",
+   "COD_DEN_STORICO": "090500",
+   "SIGLA_UTS_CORRENTE": "OT",
+   "COD_UTS_CORRENTE": "113",
+   "PRO_COM_T_CORRENTE": "113003",
+   "COMUNE_CORRENTE": "Alà dei Sardi"
+  }
+ ]
+}

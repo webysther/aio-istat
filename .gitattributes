@@ -1,0 +1,12 @@
+# Text files are stored and checked out with LF, as they are written
+* text=auto eol=lf
+
+# Unmodified SITUAS reports: kept byte for byte
+tests/fixtures/real/** -text
+
+# The bundled territory and boundaries, written by scripts/build_data.py
+*.gz binary
+src/aioistat/data/** linguist-generated
+
+# The excerpt of the boundaries of ISTAT, a ZIP of shapefiles
+*.zip binary

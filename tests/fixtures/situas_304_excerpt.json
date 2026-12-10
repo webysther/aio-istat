@@ -1,0 +1,147 @@
+{
+ "resultset": [
+  {
+   "PRO_COM_T": "001272",
+   "COMUNE": "Torino",
+   "FLAG_VALIDO": 1,
+   "PRO_COM_T_DT_FI": "001272",
+   "COMUNE_DT_FI": "Torino",
+   "COD_UTS_DT_FI": "201",
+   "DEN_UTS_DT_FI": "Torino",
+   "COD_REG_DT_FI": "01",
+   "DEN_REG_DT_FI": "Piemonte"
+  },
+  {
+   "PRO_COM_T": "001005",
+   "COMUNE": "Alice Superiore",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "001317",
+   "COMUNE_DT_FI": "Val di Chy",
+   "COD_UTS_DT_FI": "201",
+   "DEN_UTS_DT_FI": "Torino",
+   "COD_REG_DT_FI": "01",
+   "DEN_REG_DT_FI": "Piemonte"
+  },
+  {
+   "PRO_COM_T": "001138",
+   "COMUNE": "Lugnacco",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "001317",
+   "COMUNE_DT_FI": "Val di Chy",
+   "COD_UTS_DT_FI": "201",
+   "DEN_UTS_DT_FI": "Torino",
+   "COD_REG_DT_FI": "01",
+   "DEN_REG_DT_FI": "Piemonte"
+  },
+  {
+   "PRO_COM_T": "001182",
+   "COMUNE": "Pecco",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "001317",
+   "COMUNE_DT_FI": "Val di Chy",
+   "COD_UTS_DT_FI": "201",
+   "DEN_UTS_DT_FI": "Torino",
+   "COD_REG_DT_FI": "01",
+   "DEN_REG_DT_FI": "Piemonte"
+  },
+  {
+   "PRO_COM_T": "001151",
+   "COMUNE": "Meugliano",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "001318",
+   "COMUNE_DT_FI": "Valchiusa",
+   "COD_UTS_DT_FI": "201",
+   "DEN_UTS_DT_FI": "Torino",
+   "COD_REG_DT_FI": "01",
+   "DEN_REG_DT_FI": "Piemonte"
+  },
+  {
+   "PRO_COM_T": "001277",
+   "COMUNE": "Trausella",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "001318",
+   "COMUNE_DT_FI": "Valchiusa",
+   "COD_UTS_DT_FI": "201",
+   "DEN_UTS_DT_FI": "Torino",
+   "COD_REG_DT_FI": "01",
+   "DEN_REG_DT_FI": "Piemonte"
+  },
+  {
+   "PRO_COM_T": "001297",
+   "COMUNE": "Vico Canavese",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "001318",
+   "COMUNE_DT_FI": "Valchiusa",
+   "COD_UTS_DT_FI": "201",
+   "DEN_UTS_DT_FI": "Torino",
+   "COD_REG_DT_FI": "01",
+   "DEN_REG_DT_FI": "Piemonte"
+  },
+  {
+   "PRO_COM_T": "022145",
+   "COMUNE": "Pozza di Fassa",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "022250",
+   "COMUNE_DT_FI": "San Giovanni di Fassa-Sèn Jan",
+   "COD_UTS_DT_FI": "022",
+   "DEN_UTS_DT_FI": "Trento",
+   "COD_REG_DT_FI": "04",
+   "DEN_REG_DT_FI": "Trentino-Alto Adige/Südtirol"
+  },
+  {
+   "PRO_COM_T": "022217",
+   "COMUNE": "Vigo di Fassa",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "022250",
+   "COMUNE_DT_FI": "San Giovanni di Fassa-Sèn Jan",
+   "COD_UTS_DT_FI": "022",
+   "DEN_UTS_DT_FI": "Trento",
+   "COD_REG_DT_FI": "04",
+   "DEN_REG_DT_FI": "Trentino-Alto Adige/Südtirol"
+  },
+  {
+   "PRO_COM_T": "058091",
+   "COMUNE": "Roma",
+   "FLAG_VALIDO": 1,
+   "PRO_COM_T_DT_FI": "058091",
+   "COMUNE_DT_FI": "Roma",
+   "COD_UTS_DT_FI": "258",
+   "DEN_UTS_DT_FI": "Roma",
+   "COD_REG_DT_FI": "12",
+   "DEN_REG_DT_FI": "Lazio"
+  },
+  {
+   "PRO_COM_T": "079062",
+   "COMUNE": "Jonadi",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "102017",
+   "COMUNE_DT_FI": "Jonadi",
+   "COD_UTS_DT_FI": "102",
+   "DEN_UTS_DT_FI": "Vibo Valentia",
+   "COD_REG_DT_FI": "18",
+   "DEN_REG_DT_FI": "Calabria"
+  },
+  {
+   "PRO_COM_T": "090002",
+   "COMUNE": "Alà dei Sardi",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "113003",
+   "COMUNE_DT_FI": "Alà dei Sardi",
+   "COD_UTS_DT_FI": "113",
+   "DEN_UTS_DT_FI": "Gallura Nord-Est Sardegna",
+   "COD_REG_DT_FI": "20",
+   "DEN_REG_DT_FI": "Sardegna"
+  },
+  {
+   "PRO_COM_T": "104003",
+   "COMUNE": "Alà dei Sardi",
+   "FLAG_VALIDO": 0,
+   "PRO_COM_T_DT_FI": "113003",
+   "COMUNE_DT_FI": "Alà dei Sardi",
+   "COD_UTS_DT_FI": "113",
+   "DEN_UTS_DT_FI": "Gallura Nord-Est Sardegna",
+   "COD_REG_DT_FI": "20",
+   "DEN_REG_DT_FI": "Sardegna"
+  }
+ ]
+}
